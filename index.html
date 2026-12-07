@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171326">
+  <meta name="description" content="مساحة خاصة مشتركة لجاسر وجنى">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Jasser & Jana</title>
+</head>
+
+<body>
+<main class="shell">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="moon">☾</div>
+    <div class="brand">
+      <h1>Jasser <span>&</span> Jana</h1>
+      <p data-i18n="subtitle">مساحتنا الصغيرة تحت نفس السماء</p>
+    </div>
+    <div class="header-actions">
+      <button id="notificationBtn" class="ghost" type="button" aria-label="الإشعارات">♧</button>
+      <button id="langBtn" class="ghost" type="button">EN</button>
+    </div>
+  </header>
+
+  <!-- AUTHENTICATION -->
+  <section id="auth" class="panel">
+    <h2 data-i18n="welcomeTitle">أهلًا بيكم 🤍</h2>
+    <p class="muted" data-i18n="authSub">سجّلوا بالبريد الإلكتروني وكلمة المرور.</p>
+
+    <label>
+      <span data-i18n="emailLabel">البريد الإلكتروني</span>
+      <input id="email" type="email" autocomplete="email" placeholder="name@example.com">
+    </label>
+
+    <label>
+      <span data-i18n="passwordLabel">كلمة المرور</span>
+      <input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+    </label>
+
+    <div class="actions">
+      <button id="signup" type="button" data-i18n="signupBtn">إنشاء حساب</button>
+      <button id="login" class="secondary" type="button" data-i18n="loginBtn">تسجيل الدخول</button>
+    </div>
+
+    <button id="reset" class="link" type="button" data-i18n="resetBtn">نسيت كلمة المرور؟</button>
+    <p id="authMsg" class="status" aria-live="polite"></p>
+  </section>
+
+  <!-- APPLICATION -->
+  <section id="app" hidden>
+
+    <!-- WELCOME -->
+    <section class="welcome panel">
+      <div>
+        <p class="muted">JASSER & JANA</p>
+        <h2 data-i18n="appWelcome">مساء هادئ ✦</h2>
+        <p class="muted" data-i18n="appSub">مساحتكم الخاصة لكل اللحظات.</p>
+      </div>
+      <button id="logout" class="ghost" type="button" data-i18n="logoutBtn">خروج</button>
+    </section>
+
+    <!-- SHARED SPACE -->
+    <section class="panel pair" id="spaceSection">
+      <h3 data-i18n="spaceTitle">المساحة المشتركة</h3>
+      <p class="muted" data-i18n="spaceSub">أنشئوا مساحة واحدة، وبعدها يقدر الطرف التاني ينضم بكود الدعوة.</p>
+
+      <div class="actions">
+        <button id="createSpace" type="button" data-i18n="createSpaceBtn">إنشاء مساحة</button>
+      </div>
+
+      <label>
+        <span data-i18n="inviteLabel">كود الدعوة</span>
+        <input id="inviteCode" data-i18n-placeholder="invitePlaceholder" placeholder="اكتب كود الدعوة">
+      </label>
+
+      <button id="joinSpace" class="secondary" type="button" data-i18n="joinSpaceBtn">انضمام للمساحة</button>
+      <p id="spaceMsg" class="status" aria-live="polite"></p>
+    </section>
+
+    <!-- APP NAVIGATION -->
+    <nav class="tabs" id="mainTabs" aria-label="أقسام التطبيق">
+      <button class="tab active" type="button" data-tab="home">⌂ الرئيسية</button>
+      <button class="tab" type="button" data-tab="messages">♡ المحادثة</button>
+      <button class="tab" type="button" data-tab="memories">✧ الذكريات</button>
+      <button class="tab" type="button" data-tab="gallery">▧ الصور</button>
+      <button class="tab" type="button" data-tab="games">♧ الألعاب</button>
+      <button class="tab" type="button" data-tab="music">♫ الموسيقى</button>
+      <button class="tab" type="button" data-tab="calendar">▦ المناسبات</button>
+      <button class="tab" type="button" data-tab="surprises">✉ المفاجآت</button>
+      <button class="tab" type="button" data-tab="ideas">✦ الأفكار</button>
+    </nav>
+
+    <!-- HOME DASHBOARD -->
+    <section id="home" class="panel tabpage">
+      <h3>مساحتكم اليوم ✨</h3>
+      <p class="muted">كل حاجة مهمة ليكم في مكان واحد.</p>
+
+      <div class="dashboard-grid">
+        <button class="dashboard-card" type="button" data-open-tab="messages">
+          <span>♡</span>
+          <strong>المحادثة</strong>
+          <small>رسائلكم مع بعض</small>
+        </button>
+
+        <button class="dashboard-card" type="button" data-open-tab="memories">
+          <span>✧</span>
+          <strong>الذكريات</strong>
+          <small>لحظاتكم المميزة</small>
+        </button>
+
+        <button class="dashboard-card" type="button" data-open-tab="gallery">
+          <span>▧</span>
+          <strong>الألبوم</strong>
+          <small>صوركم المشتركة</small>
+        </button>
+
+        <button class="dashboard-card" type="button" data-open-tab="games">
+          <span>♧</span>
+          <strong>الألعاب</strong>
+          <small>العبوا سوا</small>
+        </button>
+
+        <button class="dashboard-card" type="button" data-open-tab="music">
+          <span>♫</span>
+          <strong>الموسيقى</strong>
+          <small>أغانيكم المفضلة</small>
+        </button>
+
+        <button class="dashboard-card" type="button" data-open-tab="calendar">
+          <span>▦</span>
+          <strong>المناسبات</strong>
+          <small>تواريخ مهمة</small>
+        </button>
+      </div>
+
+      <div class="panel inner-panel">
+        <h3>آخر النشاطات</h3>
+        <div id="activityList" class="entries">
+          <p class="muted">هتظهر هنا آخر الرسائل والذكريات والنشاطات المشتركة.</p>
+        </div>
+      </div>
+
+      <div class="panel inner-panel">
+        <h3>لحظة اليوم 🌙</h3>
+        <p id="dailyMessage" class="muted">كل يوم فرصة نضيف ذكرى جديدة.</p>
+      </div>
+    </section>
+
+    <!-- MESSAGES / CHAT -->
+    <section id="messages" class="panel tabpage" hidden>
+      <h3>المحادثة ♡</h3>
+      <p class="muted">مساحة للكلام والرسائل بينكم.</p>
+
+      <div id="messageList" class="entries chat-list" aria-live="polite"></div>
+
+      <div class="chat-composer">
+        <textarea id="messageText" placeholder="اكتب رسالة..." aria-label="نص الرسالة"></textarea>
+        <div class="actions">
+          <button id="addMessage" type="button" data-i18n="addMessageBtn">إرسال</button>
+          <button id="messageImageBtn" class="secondary" type="button">إرفاق صورة</button>
+        </div>
+        <input id="messageImageInput" type="file" accept="image/*" hidden>
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories" class="panel tabpage" hidden>
+      <h3 data-i18n="memoriesHeading">ذكرياتنا</h3>
+      <p class="muted">احتفظوا باللحظات اللي تستاهل تفضل.</p>
+
+      <textarea id="memoryText" data-i18n-placeholder="memoryPlaceholder" placeholder="اكتب ذكرى حلوة..."></textarea>
+      <button id="addMemory" type="button" data-i18n="addMemoryBtn">إضافة ذكرى</button>
+
+      <div id="memoryList" class="entries"></div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section id="gallery" class="panel tabpage" hidden>
+      <h3>ألبوم الصور ▧</h3>
+      <p class="muted">صوركم ولحظاتكم في مكان واحد.</p>
+
+      <div class="actions">
+        <button id="selectPhotosBtn" type="button">اختيار صور من المعرض</button>
+        <input id="photoInput" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div id="galleryAlbums" class="entries">
+        <p class="muted">ألبوماتكم هتظهر هنا.</p>
+      </div>
+
+      <div id="photoGrid" class="photo-grid"></div>
+
+      <div id="photoViewer" class="photo-viewer" hidden>
+        <button id="closePhotoViewer" class="ghost" type="button">إغلاق</button>
+        <img id="viewerImage" alt="صورة من الألبوم">
+        <p id="viewerCaption"></p>
+        <button id="deletePhoto" class="secondary" type="button">حذف الصورة</button>
+      </div>
+    </section>
+
+    <!-- GAMES -->
+    <section id="games" class="panel tabpage" hidden>
+      <h3>الألعاب والتحديات ♧</h3>
+      <p class="muted">اختاروا لعبة وابدأوا التحدي.</p>
+
+      <div class="game-grid">
+        <button class="game-card" type="button" data-game="questions">
+          <span>❔</span>
+          <strong>أسئلة بينكم</strong>
+          <small>اكتشفوا إجابات بعض</small>
+        </button>
+
+        <button class="game-card" type="button" data-game="guess">
+          <span>🔎</span>
+          <strong>خمن الإجابة</strong>
+          <small>مين يعرف التاني أكتر؟</small>
+        </button>
+
+        <button class="game-card" type="button" data-game="choices">
+          <span>✦</span>
+          <strong>اختاروا سوا</strong>
+          <small>اختيارات ومواقف</small>
+        </button>
+
+        <button class="game-card" type="button" data-game="challenge">
+          <span>🏆</span>
+          <strong>تحديات اليوم</strong>
+          <small>تحديات خفيفة وممتعة</small>
+        </button>
+      </div>
+
+      <div id="gameArea" class="inner-panel" hidden>
+        <h3 id="gameTitle">اللعبة</h3>
+        <div id="gameContent"></div>
+        <p id="gameStatus" class="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- MUSIC -->
+    <section id="music" class="panel tabpage" hidden>
+      <h3 data-i18n="musicHeading">أغانينا</h3>
+      <p class="muted">اجمعوا الأغاني اللي بتحبوها.</p>
+
+      <label>
+        اسم الأغنية
+        <input id="songTitle" data-i18n-placeholder="songTitlePlaceholder" placeholder="اسم الأغنية">
+      </label>
+
+      <label>
+        رابط الأغنية
+        <input id="songUrl" type="url" data-i18n-placeholder="songUrlPlaceholder" placeholder="رابط الأغنية (اختياري)">
+      </label>
+
+      <button id="addSong" type="button" data-i18n="addSongBtn">إضافة أغنية</button>
+      <div id="musicList" class="entries"></div>
+
+      <div id="musicPlayer" class="inner-panel">
+        <h3>مشغل الموسيقى ♫</h3>
+        <p id="nowPlaying" class="muted">لا توجد أغنية قيد التشغيل.</p>
+        <audio id="audioPlayer" controls preload="none"></audio>
+        <div class="actions">
+          <button id="playMusic" type="button">تشغيل</button>
+          <button id="pauseMusic" class="secondary" type="button">إيقاف مؤقت</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section id="calendar" class="panel tabpage" hidden>
+      <h3>التقويم والمناسبات ▦</h3>
+      <p class="muted">سجلوا التواريخ اللي تحبوا تفتكروها.</p>
+
+      <label>
+        اسم المناسبة
+        <input id="eventTitle" type="text" placeholder="اسم المناسبة">
+      </label>
+
+      <label>
+        التاريخ
+        <input id="eventDate" type="date">
+      </label>
+
+      <label>
+        ملاحظات
+        <textarea id="eventNotes" placeholder="اكتبوا تفاصيل المناسبة..."></textarea>
+      </label>
+
+      <button id="addEvent" type="button">إضافة مناسبة</button>
+      <div id="eventList" class="entries"></div>
+    </section>
+
+    <!-- SURPRISES -->
+    <section id="surprises" class="panel tabpage" hidden>
+      <h3>ركن المفاجآت ✉</h3>
+      <p class="muted">جهز رسالة أو مفاجأة تظهر للطرف التاني.</p>
+
+      <label>
+        عنوان المفاجأة
+        <input id="surpriseTitle" type="text" placeholder="عنوان صغير">
+      </label>
+
+      <label>
+        محتوى المفاجأة
+        <textarea id="surpriseText" placeholder="اكتب رسالتك هنا..."></textarea>
+      </label>
+
+      <label>
+        موعد ظهورها
+        <input id="surpriseDate" type="datetime-local">
+      </label>
+
+      <button id="addSurprise" type="button">حفظ المفاجأة</button>
+      <div id="surpriseList" class="entries"></div>
+    </section>
+
+    <!-- IDEAS -->
+    <section id="ideas" class="panel tabpage" hidden>
+      <h3 data-i18n="ideasHeading">لحظات نعملها سوا</h3>
+
+      <div class="idea" data-i18n="idea1">🌙 اختاروا أغنية وافتكروا أول مرة سمعتوها سوا.</div>
+      <div class="idea" data-i18n="idea2">✦ كل واحد يكتب 3 حاجات ممتن لها في التاني.</div>
+      <div class="idea" data-i18n="idea3">🎨 ارسموا نفس الشيء، كل واحد بطريقته.</div>
+      <div class="idea" data-i18n="idea4">📖 اكتبوا بداية قصة، وسيبوا الطرف التاني يكملها.</div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="notifications" class="panel tabpage" hidden>
+      <h3>الإشعارات ♧</h3>
+      <p class="muted">آخر التحديثات من المساحة المشتركة.</p>
+
+      <div class="actions">
+        <button id="enableNotifications" type="button">تفعيل الإشعارات</button>
+        <button id="markNotificationsRead" class="secondary" type="button">تحديد الكل كمقروء</button>
+      </div>
+
+      <div id="notificationList" class="entries" aria-live="polite">
+        <p class="muted">لا توجد إشعارات جديدة.</p>
+      </div>
+    </section>
+
+    <!-- SHARED AUDIO PLAYER -->
+    <section id="ambientPlayer" class="panel ambient-player">
+      <div>
+        <strong>موسيقى هادئة ♫</strong>
+        <p id="ambientStatus" class="muted">جاهزة للتشغيل</p>
+      </div>
+      <div class="actions">
+        <button id="ambientPlay" type="button">تشغيل</button>
+        <button id="ambientStop" class="secondary" type="button">إيقاف</button>
+      </div>
+      <label>
+        مستوى الصوت
+        <input id="ambientVolume" type="range" min="0" max="1" step="0.05" value="0.35">
+      </label>
+      <audio id="ambientAudio" loop preload="none"></audio>
+    </section>
+
+    <footer>
+      Made with care · J & J
+      <p>Under the same sky ☾</p>
+    </footer>
+
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

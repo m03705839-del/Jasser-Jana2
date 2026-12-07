@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "Jasser and Jana",
+  "short_name": "J & J",
+  "description": "مساحة خاصة مشتركة لجاسر وجنى",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100e19",
+  "theme_color": "#171326",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
